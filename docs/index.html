@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ديمو بوت واتساب لمكتب عقارات</title>
+<style>
+:root{--g:#128c7e;--bg:#f6f4ef;--ink:#1d2327}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Arabic",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:1.6rem;margin:.2em 0}
+h2{font-size:1.2rem;margin-top:1.8em}
+.lead{color:#444}
+.chat{background:#e5ddd5;border-radius:14px;padding:14px;margin:16px 0}
+.log{min-height:210px;display:flex;flex-direction:column;gap:8px}
+.b{max-width:85%;padding:8px 12px;border-radius:12px;white-space:pre-wrap;font-size:.95rem}
+.me{align-self:flex-start;background:#dcf8c6}
+.bot{align-self:flex-end;background:#fff}
+form{display:flex;gap:8px;margin-top:12px}
+input{flex:1;padding:10px;border:1px solid #ccc;border-radius:10px;font:inherit}
+button,.cta{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{background:#fff;color:var(--g);border:1px solid var(--g);padding:4px 10px;font-size:.85rem}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.9rem}
+td,th{border:1px solid #ddd;padding:6px 8px;text-align:right}
+th{background:#eee}
+.note{background:#fff;border-right:4px solid var(--g);padding:10px 14px;border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>ديمو بوت واتساب لمكتب عقارات</h1>
+<p class="lead">كل مرة عميل يبعتلك على واتساب بره ساعات الشغل، الرد المتأخر بيضيّع الصفقة. البوت ده بيرد في ثانية، وبيسجل بيانات العميل، وفريقك يكمل من هناك.</p>
+
+<h2>جرّبه</h2>
+<p>ده محاكي في المتصفح بيستخدم نفس ملف الردود اللي في الكود. مفيش رسائل بتتبعت لحد.</p>
+<div class="chat">
+  <div class="log" id="log"><div class="b bot">أهلاً بيك في مكتب النيل للعقارات 🌿 اكتبلي محتاج إيه.</div></div>
+  <div class="chips">
+    <button type="button" data-q="عايز شقة في المنصورة">عايز شقة في المنصورة</button>
+    <button type="button" data-q="الإيجار بكام؟">الإيجار بكام؟</button>
+    <button type="button" data-q="ممكن معاينة بكرة؟">ممكن معاينة بكرة؟</button>
+  </div>
+  <form id="f"><input id="q" placeholder="اكتب رسالة..." autocomplete="off"><button>إرسال</button></form>
+</div>
+
+<h2>اللي بيتسجل في الشيت</h2>
+<table id="leads"><thead><tr><th>التاريخ</th><th>الرقم</th><th>أول رسالة</th><th>النية</th></tr></thead><tbody></tbody></table>
+<p class="note">الأرقام هنا تجريبية للمحاكاة. في التشغيل الحقيقي بيتسجل رقم العميل واسمه كما يظهر في واتساب.</p>
+
+<h2>إزاي بيشتغل</h2>
+<ol>
+<li>العميل يبعت رسالة على رقم الشركة.</li>
+<li>ميتا تبعتها للسيرفر عبر webhook.</li>
+<li>السيرفر يحدد نية الرسالة ويرد بالمصري.</li>
+<li>أول رسالة من كل رقم تتسجل ليد.</li>
+</ol>
+
+<h2>الكود</h2>
+<p><a href="https://github.com/ahmedissamramadan/whatsapp-lead-bot">github.com/ahmedissamramadan/whatsapp-lead-bot</a> · Node.js بدون مكتبات خارجية · فيه اختبارات.</p>
+
+<h2>عايز نفس الحاجة لشركتك؟</h2>
+<p><a class="cta" href="https://wa.me/201008547934?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%A8%D9%88%D8%AA%20%D8%A7%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8">كلّمني على واتساب</a></p>
+<p>أحمد عصام رمضان · 01008547934 · 01501656010</p>
+</main>
+<script type="module">
+import { pickReply } from './replies.js';
+const log=document.getElementById('log'),q=document.getElementById('q'),tb=document.querySelector('#leads tbody');
+const seen=new Set();
+function add(cls,t){const d=document.createElement('div');d.className='b '+cls;d.textContent=t;log.appendChild(d);}
+function send(t){
+  t=t.trim(); if(!t) return;
+  add('me',t);
+  const r=pickReply(t,{business:'مكتب النيل للعقارات',phone:'01008547934'});
+  setTimeout(()=>add('bot',r.text),350);
+  if(!seen.has('x')){seen.add('x');const tr=document.createElement('tr');
+    [new Date().toISOString().slice(0,16).replace('T',' '),'2010XXXXXXXX',t,r.intent].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+    tb.appendChild(tr);}
+}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();send(q.value);q.value='';});
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));
+</script>
+</body>
+</html>
