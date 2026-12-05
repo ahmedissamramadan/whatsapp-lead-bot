@@ -64,6 +64,8 @@ const L = {
       return p.length ? `مفهوم، ${p.join(' ')}.` : 'مفهوم.';
     },
     priceNote: 'الأسعار تختلف باختلاف المشروع والمساحة، ولن أعطيك رقمًا تقريبيًا غير دقيق. دعني أحدّد لك الخيارات أولًا.',
+    thanksName: (n) => `شكرًا ${n}.`,
+    already: 'طلبك مسجّل، وسيتواصل معك المستشار قريبًا.',
     done: (name) => `${name ? 'شكرًا ' + name : 'شكرًا لك'}. ملخّص طلبك جاهز وتم تحويله إلى مستشار مختص سيتواصل معك لتأكيد الموعد.`,
   },
   en: {
@@ -87,6 +89,8 @@ const L = {
       return p.length ? `Understood, ${p.join(' ')}.` : 'Understood.';
     },
     priceNote: 'Pricing depends on the project and the size, and I will not quote a loose figure. Let me narrow the options first.',
+    thanksName: (n) => `Thank you, ${n}.`,
+    already: 'Your brief is on record, and the advisor will be in touch shortly.',
     done: (name) => `Thank you${name ? ' ' + name : ''}. Your brief is ready and has been passed to a specialist advisor, who will contact you to confirm the time.`,
   },
 };
@@ -104,10 +108,13 @@ export function createSession(lang) {
       for (const k of ['type', 'area', 'budget', 'when', 'name', 'intent']) if (e[k] && !(k === 'intent' && state.intent === 'viewing')) state[k] = e[k];
       if (!state.intent) state.intent = 'greeting';
       turns++;
+      const wasDone = !!had.done;
       const missing = ['type', 'area', 'budget', 'when'].find((k) => !state[k]);
       const learned = ['type', 'area', 'budget', 'when', 'name'].some((k) => state[k] && state[k] !== had[k]);
       let msg;
-      if (!missing) {
+      if (!missing && wasDone) {
+        msg = e.name ? T.thanksName(e.name) : T.already;
+      } else if (!missing) {
         state.done = true;
         msg = T.done(state.name);
       } else if (!learned && turns === 1 && !['price', 'viewing'].includes(e.intent)) {
