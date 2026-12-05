@@ -188,7 +188,7 @@ function setRow(k,v,hl=true){
 function addBubble(cls,text){
   const d=document.createElement('div');d.className='b '+cls;d.textContent=text;$('log').appendChild(d);bot();return d;
 }
-function bot(){const l=$('log');l.scrollTop=l.scrollHeight;requestAnimationFrame(()=>{l.scrollTop=l.scrollHeight});}
+function bot(){const l=$('log');const go=()=>{l.scrollTop=l.scrollHeight+2000};go();requestAnimationFrame(go);setTimeout(go,80);setTimeout(go,300);}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function sync(st){
   const T=strings[lang];
