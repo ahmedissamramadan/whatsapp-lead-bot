@@ -2,84 +2,229 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ديمو بوت واتساب لمكتب عقارات</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أتمتة واتساب للعقارات الفاخرة | محاكاة تفاعلية</title>
+<meta name="description" content="محاكاة تفاعلية: كيف يُردّ على استفسارات واتساب فورًا وتُسجَّل بيانات العميل الجاد. Interactive simulation.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--g:#128c7e;--bg:#f6f4ef;--ink:#1d2327}
-*{box-sizing:border-box}
-html,body{overflow-x:hidden}body{margin:0;overflow-wrap:anywhere;font-family:"Noto Sans Arabic",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
-main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
-h1{font-size:1.6rem;margin:.2em 0}
-h2{font-size:1.2rem;margin-top:1.8em}
-.lead{color:#444}
-.chat{background:#e5ddd5;border-radius:14px;padding:14px;margin:16px 0}
-.log{min-height:210px;display:flex;flex-direction:column;gap:8px}
-.b{max-width:85%;padding:8px 12px;border-radius:12px;white-space:pre-wrap;font-size:.95rem}
-.me{align-self:flex-start;background:#dcf8c6}
-.bot{align-self:flex-end;background:#fff}
-form{display:flex;gap:8px;margin-top:12px}
-input{flex:1;min-width:0;padding:10px;border:1px solid #ccc;border-radius:10px;font:inherit}
-button,.cta{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chips button{background:#fff;color:var(--g);border:1px solid var(--g);padding:4px 10px;font-size:.85rem}
-#tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;font-size:.9rem}
-td,th{border:1px solid #ddd;padding:6px 8px;text-align:right}
-th{background:#eee}
-.note{background:#fff;border-right:4px solid var(--g);padding:10px 14px;border-radius:8px}
+:root{--bg:#0a0a0b;--panel:#111113;--line:rgba(214,186,128,.18);--gold:#d6ba80;--gold2:#a98d57;--ink:#f1ece2;--mut:#9a958a;--me:#1b1a17;--bot:#18181b}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:radial-gradient(1200px 600px at 50% -10%,#1a1710 0,transparent 60%),var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden;min-height:100vh}
+html[lang=en] body{font-family:Inter,system-ui,sans-serif;line-height:1.65}
+.serif{font-family:Amiri,"Cormorant Garamond",serif}
+html[lang=en] .serif{font-family:"Cormorant Garamond",Georgia,serif}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px;width:100%}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:12px}
+.mark{font-size:.95rem;letter-spacing:.04em;color:var(--gold)}
+.lang{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 16px;border-radius:99px;font:inherit;font-size:.85rem;cursor:pointer}
+.lang:hover{border-color:var(--gold)}
+.hero{padding:34px 0 30px;max-width:760px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;color:var(--gold);border:1px solid var(--line);border-radius:99px;padding:3px 14px;letter-spacing:.06em}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+h1{font-weight:400;font-size:clamp(2rem,5.6vw,3.6rem);line-height:1.25;margin:18px 0 14px}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{color:var(--mut);font-size:1.02rem;max-width:560px}
+.stage{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start;margin:22px 0 56px}
+.phone{background:linear-gradient(180deg,#141416,#0e0e10);border:1px solid var(--line);border-radius:34px;padding:10px;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.02) inset}
+.screen{background:#0c0c0e;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;height:560px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:#101012}
+.av{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold2);display:grid;place-items:center;color:var(--gold);font-size:1.15rem}
+.top b{font-weight:500;font-size:.95rem;display:block;line-height:1.3}
+.top small{color:var(--mut);font-size:.72rem}
+.log{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.log::-webkit-scrollbar{width:0}
+.b{max-width:84%;padding:9px 14px;border-radius:16px;font-size:.93rem;line-height:1.75;animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.me{background:var(--me);border:1px solid var(--line)}
+.bot{background:var(--bot);border:1px solid rgba(255,255,255,.05)}
+html[dir=rtl] .me{align-self:flex-start;border-end-start-radius:4px}
+html[dir=rtl] .bot{align-self:flex-end;border-end-end-radius:4px}
+html[dir=ltr] .me{align-self:flex-end;border-end-end-radius:4px}
+html[dir=ltr] .bot{align-self:flex-start;border-end-start-radius:4px}
+.dots{display:inline-flex;gap:4px;padding:5px 0}
+.dots s{width:6px;height:6px;border-radius:50%;background:var(--gold2);animation:d 1s infinite}
+.dots s:nth-child(2){animation-delay:.15s}.dots s:nth-child(3){animation-delay:.3s}
+@keyframes d{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.chips{display:flex;gap:8px;padding:0 14px 10px;flex-wrap:wrap}
+.chips button{background:none;border:1px solid var(--line);color:var(--gold);border-radius:99px;padding:5px 14px;font:inherit;font-size:.8rem;cursor:pointer}
+.chips button:hover{border-color:var(--gold);background:rgba(214,186,128,.06)}
+form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line);background:#101012}
+input{flex:1;min-width:0;background:#0a0a0b;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:10px 16px;font:inherit;font-size:16px;outline:none}
+input:focus{border-color:var(--gold2)}
+.send{width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#14110a;cursor:pointer;font-size:1.1rem;flex:none}
+.send:disabled{opacity:.4}
+.demo{display:block;margin:14px auto 0;background:none;border:0;color:var(--gold);font:inherit;font-size:.88rem;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+.card{background:linear-gradient(180deg,#131315,#0e0e10);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
+.card h2{font-weight:400;font-size:1.5rem;margin-bottom:4px}
+.card p.cap{color:var(--mut);font-size:.85rem;margin-bottom:18px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.95rem}
+.row span:first-child{color:var(--mut)}
+.row span:last-child{text-align:end;min-height:1.8em}
+.row.hl span:last-child{color:var(--gold);animation:glow 1.4s ease}
+@keyframes glow{from{text-shadow:0 0 18px var(--gold)}}
+.status{margin-top:18px;display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--mut)}
+.status i{width:9px;height:9px;border-radius:50%;background:#4a463d}
+.status.on{color:var(--gold)}.status.on i{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:46px}
+.step{border-top:1px solid var(--line);padding-top:16px}
+.step small{color:var(--gold);letter-spacing:.2em;font-size:.72rem}
+.step h3{font-weight:400;font-size:1.25rem;margin:4px 0}
+.step p{color:var(--mut);font-size:.9rem}
+.honest{border:1px solid var(--line);border-radius:22px;padding:24px 28px;margin-bottom:46px;background:rgba(214,186,128,.03)}
+.honest h2{font-weight:400;font-size:1.3rem;margin-bottom:8px;color:var(--gold)}
+.honest p{color:#cfc9bc;font-size:.95rem;max-width:760px}
+.cta{text-align:center;padding:20px 0 56px}
+.cta h2{font-weight:400;font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:18px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#14110a;text-decoration:none;font-weight:500;padding:14px 34px;border-radius:99px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.phone,.card{min-width:0}.steps{grid-template-columns:1fr}.screen{height:min(560px,72vh)}.hero{padding-top:14px}.card{padding:22px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<main>
-<h1>ديمو بوت واتساب لمكتب عقارات</h1>
-<p class="lead">كل مرة عميل يبعتلك على واتساب بره ساعات الشغل، الرد المتأخر بيضيّع الصفقة. البوت ده بيرد في ثانية، وبيسجل بيانات العميل، وفريقك يكمل من هناك.</p>
+<div class="wrap">
+<header>
+  <div class="mark serif" id="mark"></div>
+  <button class="lang" id="lang" type="button"></button>
+</header>
 
-<h2>جرّبه</h2>
-<p>ده محاكي في المتصفح بيستخدم نفس ملف الردود اللي في الكود. مفيش رسائل بتتبعت لحد.</p>
-<div class="chat">
-  <div class="log" id="log"><div class="b bot">أهلاً بيك في مكتب النيل للعقارات 🌿 اكتبلي محتاج إيه.</div></div>
-  <div class="chips">
-    <button type="button" data-q="عايز شقة في المنصورة">عايز شقة في المنصورة</button>
-    <button type="button" data-q="الإيجار بكام؟">الإيجار بكام؟</button>
-    <button type="button" data-q="ممكن معاينة بكرة؟">ممكن معاينة بكرة؟</button>
+<section class="hero">
+  <span class="badge"><i></i><span id="badge"></span></span>
+  <h1 class="serif" id="h1"></h1>
+  <p class="sub" id="sub"></p>
+</section>
+
+<section class="stage">
+  <div>
+    <div class="phone"><div class="screen">
+      <div class="top"><div class="av serif">N</div><div><b id="biz"></b><small id="biz2"></small></div></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form id="f" autocomplete="off"><input id="q"><button class="send" id="sb" aria-label="send">&#10148;</button></form>
+    </div></div>
+    <button class="demo" id="demo" type="button"></button>
   </div>
-  <form id="f"><input id="q" placeholder="اكتب رسالة..." autocomplete="off"><button>إرسال</button></form>
+  <div class="card" id="lead">
+    <h2 class="serif" id="lt"></h2>
+    <p class="cap" id="lc"></p>
+    <div id="rows"></div>
+    <div class="status" id="st"><i></i><span id="stt"></span></div>
+  </div>
+</section>
+
+<section class="steps" id="steps"></section>
+<section class="honest"><h2 class="serif" id="ht"></h2><p id="hp"></p></section>
+<section class="cta"><h2 class="serif" id="ct"></h2><a class="btn" id="cb" href="#"></a></section>
+<footer><span id="fo"></span><a id="gh" href="https://github.com/ahmedissamramadan/whatsapp-lead-bot">GitHub</a></footer>
 </div>
-
-<h2>اللي بيتسجل في الشيت</h2>
-<div id="tw"><table id="leads"><thead><tr><th>التاريخ</th><th>الرقم</th><th>أول رسالة</th><th>النية</th></tr></thead><tbody></tbody></table></div>
-<p class="note">الأرقام هنا تجريبية للمحاكاة. في التشغيل الحقيقي بيتسجل رقم العميل واسمه كما يظهر في واتساب.</p>
-
-<h2>إزاي بيشتغل</h2>
-<ol>
-<li>العميل يبعت رسالة على رقم الشركة.</li>
-<li>ميتا تبعتها للسيرفر عبر webhook.</li>
-<li>السيرفر يحدد نية الرسالة ويرد بالمصري.</li>
-<li>أول رسالة من كل رقم تتسجل ليد.</li>
-</ol>
-
-<h2>الكود</h2>
-<p><a href="https://github.com/ahmedissamramadan/whatsapp-lead-bot">github.com/ahmedissamramadan/whatsapp-lead-bot</a> · Node.js بدون مكتبات خارجية · فيه اختبارات.</p>
-
-<h2>عايز نفس الحاجة لشركتك؟</h2>
-<p><a class="cta" href="https://wa.me/201008547934?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D8%A8%D9%88%D8%AA%20%D8%A7%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8">كلّمني على واتساب</a></p>
-<p>أحمد عصام رمضان · 01008547934 · 01501656010</p>
-</main>
 <script type="module">
-import { pickReply } from './replies.js';
-const log=document.getElementById('log'),q=document.getElementById('q'),tb=document.querySelector('#leads tbody');
-const seen=new Set();
-function add(cls,t){const d=document.createElement('div');d.className='b '+cls;d.textContent=t;log.appendChild(d);}
-function send(t){
-  t=t.trim(); if(!t) return;
-  add('me',t);
-  const r=pickReply(t,{business:'مكتب النيل للعقارات',phone:'01008547934'});
-  setTimeout(()=>add('bot',r.text),350);
-  if(!seen.has('x')){seen.add('x');const tr=document.createElement('tr');
-    [new Date().toISOString().slice(0,16).replace('T',' '),'2010XXXXXXXX',t,r.intent].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
-    tb.appendChild(tr);}
+import { createSession, strings } from './engine.js';
+const UI = {
+ ar:{mark:'أحمد عصام رمضان · أتمتة واتساب',sw:'English',badge:'محاكاة تفاعلية',
+  h1:'كل استفسار يُردّ عليه في ثوانٍ.<br><em>وكل عميل جاد يصلك جاهزًا.</em>',
+  sub:'اكتب رسالة كما يكتبها عميل، وشاهد الرد يتشكّل وبيانات الطلب تُسجَّل أمامك.',
+  biz:'دار النيل للعقارات',biz2:'شركة افتراضية للعرض',ph:'اكتب رسالتك',
+  chips:['أبحث عن فيلا في القاهرة الجديدة','أريد معاينة غدًا','ما أسعار الشقق؟'],
+  demo:'شاهد مثالًا تلقائيًا',lt:'سجل الطلبات',lc:'يظهر هنا ما يستخرجه النظام من المحادثة. في التشغيل الفعلي يُحفظ في Google Sheets أو نظام إدارة العملاء.',
+  rows:{src:'المصدر',time:'الوقت',intent:'نوع الطلب',type:'الوحدة',area:'المنطقة',budget:'الميزانية',when:'موعد المعاينة',name:'الاسم'},
+  src:'واتساب (محاكاة)',st0:'بانتظار أول رسالة',st1:'تم التحويل إلى مستشار',
+  steps:[['01','يصل الاستفسار','أي وقت، دون انتظار فريقك.'],['02','يُفهم ويُستوفى','نوع الوحدة والمنطقة والميزانية والموعد، بأسئلة قليلة ولائقة.'],['03','يُسلَّم لك مرتبًا','ملخص واضح يضع المستشار على أول الطريق.']],
+  ht:'ما الذي تراه هنا بالضبط',
+  hp:'هذه محاكاة تعمل داخل المتصفح فقط. ليست متصلة برقم واتساب حقيقي، ولا تُرسل رسائل لأحد، والشركة المعروضة افتراضية. الردود هنا قواعد مكتوبة مسبقًا لتوضيح التجربة. النسخة الفعلية لشركتك تُبنى على واتساب للأعمال وتُصمَّم ردودها بصوت علامتك.',
+  ct:'هل تريد هذه التجربة لشركتك؟',cb:'تواصل عبر واتساب',fo:'أحمد عصام رمضان · 01008547934',
+  wa:'أريد معرفة المزيد عن أتمتة واتساب لشركتي',
+  auto:['مرحبًا','أبحث عن فيلا في الشيخ زايد','الميزانية حتى 18 مليون','يناسبني يوم الخميس هذا الأسبوع','اسمي كريم']},
+ en:{mark:'Ahmed Issam Ramadan · WhatsApp automation',sw:'العربية',badge:'Interactive simulation',
+  h1:'Every enquiry answered in seconds.<br><em>Every serious buyer handed to you, ready.</em>',
+  sub:'Type a message the way a client would. Watch the reply form and the brief record itself.',
+  biz:'Nile House Real Estate',biz2:'Fictional company for demonstration',ph:'Type your message',
+  chips:['Looking for a villa in New Cairo','I would like a viewing tomorrow','What are apartment prices?'],
+  demo:'Watch an automatic example',lt:'Lead record',lc:'What the system extracts from the conversation appears here. In production it is saved to Google Sheets or your CRM.',
+  rows:{src:'Source',time:'Time',intent:'Request',type:'Property',area:'Area',budget:'Budget',when:'Viewing',name:'Name'},
+  src:'WhatsApp (simulated)',st0:'Waiting for the first message',st1:'Handed to an advisor',
+  steps:[['01','The enquiry arrives','At any hour, without waiting for your team.'],['02','It is understood and completed','Property, area, budget and timing, in a few polite questions.'],['03','It reaches you organised','A clear brief that puts the advisor ahead from the first call.']],
+  ht:'What you are looking at',
+  hp:'This is a simulation running in your browser only. It is not connected to a real WhatsApp number, it sends nothing to anyone, and the company shown is fictional. Replies here are pre-written rules to illustrate the experience. A production build for your company runs on WhatsApp Business, with replies written in your brand voice.',
+  ct:'Want this experience for your company?',cb:'Message me on WhatsApp',fo:'Ahmed Issam Ramadan · +20 100 854 7934',
+  wa:'I would like to know more about WhatsApp automation for my company',
+  auto:['Hello','I am looking for a villa in Sheikh Zayed','My budget is up to 18 million','Thursday this week works for me','My name is Karim']}
+};
+const qs=new URLSearchParams(location.search);
+let lang=qs.get('lang')==='en'?'en':'ar';
+const $=id=>document.getElementById(id);
+let S, busy=false, run=0;
+function paint(){
+  const u=UI[lang];
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $('mark').textContent=u.mark;$('lang').textContent=u.sw;$('badge').textContent=u.badge;$('h1').innerHTML=u.h1;$('sub').textContent=u.sub;
+  $('biz').textContent=u.biz;$('biz2').textContent=u.biz2;$('q').placeholder=u.ph;$('demo').textContent=u.demo;
+  $('lt').textContent=u.lt;$('lc').textContent=u.lc;$('ht').textContent=u.ht;$('hp').textContent=u.hp;
+  $('ct').textContent=u.ct;$('cb').textContent=u.cb;$('fo').textContent=u.fo;
+  $('cb').href='https://wa.me/201008547934?text='+encodeURIComponent(u.wa);
+  $('steps').innerHTML=u.steps.map(s=>`<div class="step"><small>${s[0]}</small><h3 class="serif">${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+  document.title=lang==='ar'?'أتمتة واتساب للعقارات الفاخرة | محاكاة تفاعلية':'WhatsApp automation for luxury real estate | Interactive simulation';
 }
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();send(q.value);q.value='';});
-document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));
+function reset(){
+  run++;busy=false;S=createSession(lang);
+  const u=UI[lang];
+  $('log').innerHTML='';
+  addBubble('bot',strings[lang].hello);
+  $('chips').innerHTML=u.chips.map(c=>`<button type="button">${c}</button>`).join('');
+  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent));
+  $('rows').innerHTML=Object.entries(u.rows).map(([k,v])=>`<div class="row" data-k="${k}"><span>${v}</span><span>—</span></div>`).join('');
+  setRow('src',u.src,false);setRow('time',new Date().toLocaleTimeString(lang==='ar'?'ar-EG':'en-GB',{hour:'2-digit',minute:'2-digit'}),false);
+  $('st').className='status';$('stt').textContent=u.st0;
+  $('q').disabled=false;$('sb').disabled=false;
+}
+function setRow(k,v,hl=true){
+  const r=document.querySelector(`.row[data-k="${k}"]`);if(!r)return;
+  const s=r.lastElementChild;if(s.textContent===v)return;
+  s.textContent=v;r.classList.remove('hl');void r.offsetWidth;if(hl)r.classList.add('hl');
+}
+function addBubble(cls,text){
+  const d=document.createElement('div');d.className='b '+cls;d.textContent=text;$('log').appendChild(d);$('log').scrollTop=1e5;return d;
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function sync(st){
+  const T=strings[lang];
+  setRow('intent',T.intent[st.intent]||'—');
+  if(st.type)setRow('type',T.types[st.type].replace(/^an? /,'').replace(/^./,c=>c.toUpperCase()));
+  if(st.area)setRow('area',T.areas[st.area].replace(/^the /,'').replace(/^./,c=>c.toUpperCase()));
+  if(st.budget)setRow('budget',T.budget(st.budget));
+  if(st.when)setRow('when',T.when[st.when]);
+  if(st.name)setRow('name',st.name);
+  if(st.done){$('st').className='status on';$('stt').textContent=UI[lang].st1;}
+}
+async function send(text){
+  text=text.trim();if(!text||busy)return;
+  const my=run;busy=true;$('sb').disabled=true;$('chips').innerHTML='';
+  addBubble('me',text);
+  const r=S.reply(text);
+  await sleep(350);if(my!==run)return;
+  sync(r.state);
+  const b=addBubble('bot','');b.innerHTML='<span class="dots"><s></s><s></s><s></s></span>';
+  await sleep(900);if(my!==run)return;
+  const w=r.text.split(' ');b.textContent='';
+  for(let i=0;i<w.length;i++){b.textContent+=(i?' ':'')+w[i];$('log').scrollTop=1e5;await sleep(45);if(my!==run)return;}
+  busy=false;$('sb').disabled=false;
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value;$('q').value='';send(v);});
+$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';paint();reset();};
+$('demo').onclick=async()=>{
+  reset();const my=run;$('q').disabled=true;
+  for(const m of UI[lang].auto){
+    await sleep(700);if(my!==run)return;
+    await send(m);if(my!==run)return;
+    while(busy){await sleep(100);if(my!==run)return;}
+  }
+  $('q').disabled=false;
+};
+paint();reset();
+if(qs.get('autoplay'))$('demo').click();
 </script>
 </body>
 </html>
