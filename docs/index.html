@@ -77,6 +77,13 @@ input:focus{border-color:var(--gold2)}
 .honest{border:1px solid var(--line);border-radius:22px;padding:24px 28px;margin-bottom:46px;background:rgba(214,186,128,.03)}
 .honest h2{font-weight:400;font-size:1.3rem;margin-bottom:8px;color:var(--gold)}
 .honest p{color:#cfc9bc;font-size:.95rem;max-width:760px}
+.offer{border:1px solid var(--line);border-radius:22px;padding:8px 28px;margin-bottom:46px}
+.offer .row{padding:16px 0;gap:28px;justify-content:flex-start}
+.offer .row:last-child{border-bottom:0}
+.offer .row span:first-child{color:var(--gold);flex:none;min-width:5.5em}
+.offer .row span:last-child{text-align:start;color:var(--ink)}
+.offer b{font-weight:500;color:var(--gold);font-size:1.15rem}
+@media(max-width:860px){.offer{padding:6px 20px}.offer .row{flex-direction:column;gap:2px}}
 .cta{text-align:center;padding:20px 0 56px}
 .cta h2{font-weight:400;font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:18px}
 .btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#14110a;text-decoration:none;font-weight:500;padding:14px 34px;border-radius:99px}
@@ -118,6 +125,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);fon
 
 <section class="steps" id="steps"></section>
 <section class="honest"><h2 class="serif" id="ht"></h2><p id="hp"></p></section>
+<section class="offer" id="offer"></section>
 <section class="cta"><h2 class="serif" id="ct"></h2><a class="btn" id="cb" href="#"></a></section>
 <footer><span id="fo"></span><a id="gh" href="https://github.com/ahmedissamramadan/whatsapp-lead-bot">GitHub</a></footer>
 </div>
@@ -133,6 +141,7 @@ const UI = {
   rows:{src:'المصدر',time:'الوقت',intent:'نوع الطلب',type:'الوحدة',area:'المنطقة',budget:'الميزانية',when:'موعد المعاينة',name:'الاسم'},
   src:'واتساب (محاكاة)',st0:'بانتظار أول رسالة',st1:'تم التحويل إلى مستشار',
   steps:[['01','يصل الاستفسار','أي وقت، دون انتظار فريقك.'],['02','يُفهم ويُستوفى','نوع الوحدة والمنطقة والميزانية والموعد، بأسئلة قليلة ولائقة.'],['03','يُسلَّم لك مرتبًا','ملخص واضح يضع المستشار على أول الطريق.']],
+  offer:[['ما تحصل عليه','نظام واتساب كامل على رقم شركتك: ردود بصوت علامتك، وتسجيل كل طلب، وتحويله إلى مستشارك.'],['السعر','<b>15,000 جنيه</b> تأسيس لمرة واحدة. صيانة اختيارية <b>2,000 جنيه</b> شهريًا من الشهر الثاني.'],['المدة','تسليم النظام خلال 10 أيام من بدء العمل.']],
   ht:'ما الذي تراه هنا بالضبط',
   hp:'هذه محاكاة تعمل داخل المتصفح فقط. ليست متصلة برقم واتساب حقيقي، ولا تُرسل رسائل لأحد، والشركة المعروضة افتراضية. الردود هنا قواعد مكتوبة مسبقًا لتوضيح التجربة. النسخة الفعلية لشركتك تُبنى على واتساب للأعمال وتُصمَّم ردودها بصوت علامتك.',
   ct:'هل تريد هذه التجربة لشركتك؟',cb:'تواصل عبر واتساب',fo:'أحمد عصام رمضان · 01008547934',
@@ -147,6 +156,7 @@ const UI = {
   rows:{src:'Source',time:'Time',intent:'Request',type:'Property',area:'Area',budget:'Budget',when:'Viewing',name:'Name'},
   src:'WhatsApp (simulated)',st0:'Waiting for the first message',st1:'Handed to an advisor',
   steps:[['01','The enquiry arrives','At any hour, without waiting for your team.'],['02','It is understood and completed','Property, area, budget and timing, in a few polite questions.'],['03','It reaches you organised','A clear brief that puts the advisor ahead from the first call.']],
+  offer:[['What you get','A complete WhatsApp system on your company number: replies in your brand voice, every enquiry recorded, and handed to your advisor.'],['Price','<b>EGP 15,000</b> one-time setup. Optional maintenance <b>EGP 2,000</b> per month from the second month.'],['Timeline','The system is delivered within 10 days of starting.']],
   ht:'What you are looking at',
   hp:'This is a simulation running in your browser only. It is not connected to a real WhatsApp number, it sends nothing to anyone, and the company shown is fictional. Replies here are pre-written rules to illustrate the experience. A production build for your company runs on WhatsApp Business, with replies written in your brand voice.',
   ct:'Want this experience for your company?',cb:'Message me on WhatsApp',fo:'Ahmed Issam Ramadan · +20 100 854 7934',
@@ -166,6 +176,7 @@ function paint(){
   $('ct').textContent=u.ct;$('cb').textContent=u.cb;$('fo').textContent=u.fo;
   $('cb').href='https://wa.me/201008547934?text='+encodeURIComponent(u.wa);
   $('steps').innerHTML=u.steps.map(s=>`<div class="step"><small>${s[0]}</small><h3 class="serif">${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+  $('offer').innerHTML=u.offer.map(r=>`<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
   document.title=lang==='ar'?'أتمتة واتساب للعقارات الفاخرة | محاكاة تفاعلية':'WhatsApp automation for luxury real estate | Interactive simulation';
 }
 function reset(){
