@@ -87,6 +87,25 @@ input:focus{border-color:var(--gold2)}
 .cta{text-align:center;padding:20px 0 56px}
 .cta h2{font-weight:400;font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:18px}
 .btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#14110a;text-decoration:none;font-weight:500;padding:14px 34px;border-radius:99px}
+.lead{margin:0 0 46px}
+.lead h2{font-weight:400;font-size:clamp(1.15rem,3.6vw,1.45rem);color:var(--gold);margin-bottom:18px;line-height:1.7}
+.lf{display:block;background:linear-gradient(180deg,#131315,#0e0e10);border:1px solid var(--line);border-radius:22px;padding:26px 28px 28px}
+.lf-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.lf-f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.lf-f.wide{grid-column:1/-1}
+.lf-f>span{font-size:.85rem;color:var(--mut)}
+.lf-f input,.lf-f textarea{width:100%;background:#0a0a0b;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem;line-height:1.6;outline:none}
+.lf-f input:focus,.lf-f textarea:focus{border-color:var(--gold2)}
+.lf-f input::placeholder,.lf-f textarea::placeholder{color:#6a655c}
+.lf-f textarea{resize:vertical;min-height:88px}
+.lf-f input[dir=ltr],.lf-f input[type=tel],.lf-f input[type=email]{text-align:start}
+.lf-hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.lf-btn{margin-top:20px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#14110a;border:0;font:inherit;font-weight:500;font-size:1rem;padding:14px 30px;border-radius:99px;cursor:pointer;width:100%;max-width:340px}
+.lf-btn:disabled{opacity:.55;cursor:default}
+.lf-msg{margin-top:12px;font-size:.9rem;color:var(--gold);min-height:1.5em}
+.lf-msg.err{color:#e08a72}
+.lf-msg a{color:inherit}
+@media(max-width:860px){.lf{padding:22px 18px}.lf-grid{grid-template-columns:1fr}.lf-btn{max-width:none}}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.phone,.card{min-width:0}.steps{grid-template-columns:1fr}.screen{height:min(560px,72vh)}.hero{padding-top:14px}.card{padding:22px 20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
@@ -127,6 +146,61 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);fon
 <section class="honest"><h2 class="serif" id="ht"></h2><p id="hp"></p></section>
 <section class="offer" id="offer"></section>
 <section class="cta"><h2 class="serif" id="ct"></h2><a class="btn" id="cb" href="#"></a></section>
+<section class="lead" id="lead" dir="rtl">
+<h2 class="serif">15 ثانية فقط، وأرد عليك خلال 24 ساعة.</h2>
+<form class="lf" id="lf" novalidate>
+  <div class="lf-grid">
+    <label class="lf-f"><span>الاسم</span><input name="name" type="text" autocomplete="name" maxlength="80"></label>
+    <label class="lf-f"><span>اسم الشركة</span><input name="company" type="text" autocomplete="organization" maxlength="120"></label>
+    <label class="lf-f"><span>رقم الواتساب</span><input name="phone" type="tel" inputmode="tel" dir="ltr" placeholder="+20 100 000 0000" autocomplete="tel"></label>
+    <label class="lf-f"><span>الإيميل (اختياري)</span><input name="email" type="email" dir="ltr" autocomplete="email" maxlength="120"></label>
+    <label class="lf-f wide"><span>إيه أكتر حاجة بتضيع وقتك في الشغل؟</span><textarea name="notes" rows="3" maxlength="800"></textarea></label>
+    <div class="lf-hp" aria-hidden="true"><label>Website<input name="company_website" type="text" tabindex="-1" autocomplete="off"></label></div>
+  </div>
+  <button class="lf-btn" id="lfbtn" type="submit">إرسال</button>
+  <p class="lf-msg" id="lfmsg" role="status" aria-live="polite"></p>
+</form>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('lf');if(!f)return;
+  var btn=document.getElementById('lfbtn'),msg=document.getElementById('lfmsg');
+  var ENDPOINT='https://api-eu1.hsforms.com/submissions/v3/integration/submit/149944822/10a26030-26cf-42bf-b9b4-5332c0312cd0';
+  function normPhone(v){
+    var t=v.replace(/[\s\-()]/g,'');
+    if(/^00\d{8,}$/.test(t))return '+'+t.slice(2);
+    if(/^0\d{9,10}$/.test(t))return '+20'+t.slice(1);
+    return t;
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(f.elements.company_website.value)return;
+    var v=function(n){return (f.elements[n].value||'').trim();};
+    msg.className='lf-msg';
+    if(!v('name')||!v('phone')){
+      msg.className='lf-msg err';
+      msg.textContent='اكتب الاسم ورقم الواتساب عشان أقدر أرد عليك.';
+      return;
+    }
+    var fields=[{name:'firstname',value:v('name')}];
+    if(v('company'))fields.push({name:'company',value:v('company')});
+    fields.push({name:'hs_whatsapp_phone_number',value:normPhone(v('phone'))});
+    if(v('notes'))fields.push({name:'ayh_aktr_hajt_btdy_wqtk_fy_alshghl',value:v('notes')});
+    if(v('email'))fields.push({name:'email',value:v('email')});
+    btn.disabled=true;msg.textContent='جاري الإرسال…';
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields,context:{pageUri:location.href,pageName:document.title}})})
+      .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();})
+      .then(function(){
+        f.reset();btn.textContent='تم الإرسال';btn.disabled=true;
+        msg.textContent='وصلتني بياناتك، وأرد عليك خلال 24 ساعة.';
+      })
+      .catch(function(){
+        btn.disabled=false;msg.className='lf-msg err';
+        msg.innerHTML='حصلت مشكلة في الإرسال. ابعتلي على واتساب <a href="https://wa.me/201008547934">01008547934</a> وأرد عليك فورًا.';
+      });
+  });
+})();
+</script>
 <footer><span id="fo"></span><a id="gh" href="https://github.com/ahmedissamramadan/whatsapp-lead-bot">GitHub</a></footer>
 </div>
 <script type="module">
