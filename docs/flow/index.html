@@ -104,6 +104,26 @@ footer a{color:var(--gold)}
 @media(max-width:520px){.controls{gap:8px}#play{flex:1 1 100%}.btn.ghost{flex:1 1 0;padding:11px 12px;font-size:.9rem}.hint{flex:1 1 100%;margin-top:2px}}
 @media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.screen{height:min(560px,68vh)}.steps{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.hero{padding-top:4px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.offer{border:1px solid var(--line);border-radius:20px;padding:22px;margin:0 0 28px;background:linear-gradient(145deg,rgba(214,186,128,.07),rgba(18,18,20,.96) 45%);box-shadow:0 18px 50px rgba(0,0,0,.24)}
+.offer-head{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:18px}
+.offer-kicker{color:var(--gold);font-size:.76rem;letter-spacing:.04em}
+.offer-head h2{font-weight:400;font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.5;margin-top:3px}
+.offer-price{flex:none;text-align:center;border:1px solid rgba(214,186,128,.36);background:rgba(214,186,128,.07);border-radius:16px;padding:10px 18px}
+.offer-price strong{display:block;color:var(--gold);font-size:1.35rem;font-weight:500;line-height:1.4;white-space:nowrap}
+.offer-price span{display:block;color:var(--mut);font-size:.74rem}
+.offer-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}
+.offer-card{border:1px solid rgba(214,186,128,.13);border-radius:15px;padding:15px 17px;background:rgba(0,0,0,.16);min-width:0}
+.offer-card h3{font-size:1rem;font-weight:400;color:var(--gold);margin-bottom:5px}
+.offer-card p{color:#cfc9bc;font-size:.86rem;margin-bottom:8px}
+.offer-card ul{padding-inline-start:18px;margin:0}
+.offer-card li{color:#cfc9bc;font-size:.84rem;margin:4px 0;line-height:1.75}
+.offer-retainer{color:var(--gold)!important;font-size:1.06rem!important;font-weight:500;margin-bottom:2px!important}
+.offer-note,.offer-compare{border-radius:12px;padding:11px 14px;font-size:.84rem;line-height:1.8;margin-top:13px}
+.offer-note{border:1px solid rgba(214,186,128,.22);background:rgba(214,186,128,.045);color:#e0d8c7}
+.offer-note b,.offer-compare b{color:var(--gold);font-weight:500}
+.offer-compare{border-inline-start:3px solid var(--gold2);background:rgba(0,0,0,.18);color:#cfc9bc}
+@media(max-width:620px){.offer{padding:17px 15px}.offer-head{align-items:flex-start;flex-direction:column;gap:12px}.offer-price{align-self:stretch}.offer-grid{grid-template-columns:1fr}.offer-card{padding:13px 14px}}
 </style>
 </head>
 <body>
@@ -175,6 +195,36 @@ footer a{color:var(--gold)}
     <li>مفيش وعود بيع هنا. النظام بيوعد بحاجتين بس: رد في أقل من دقيقة، وكل طلب متسجّل ومتابَع.</li>
     <li>رسوم محادثات واتساب بتدفعها الشركة لميتا مباشرة، وموافقة العميل على الرسائل الترويجية لازمة.</li>
   </ul>
+</section>
+
+<section class="offer" id="standalone-offer" aria-labelledby="standalone-title">
+  <div class="offer-head">
+    <div><span class="offer-kicker">عرض مستقل · Standalone WhatsApp Engine</span><h2 id="standalone-title">نظام واتساب لخدمة العملاء وتأهيل الليدز</h2></div>
+    <div class="offer-price"><strong>15,000 جنيه</strong><span>سعر التأسيس · مرة واحدة</span></div>
+  </div>
+  <div class="offer-grid">
+    <article class="offer-card">
+      <h3>التأسيس والتسليم</h3>
+      <ul>
+        <li>مدة الربط الكامل والاختبار الحي: من 10 إلى 14 يوم عمل.</li>
+        <li>الدفع: 50% مقدم، و50% عند التسليم والتشغيل.</li>
+        <li>30 يوم دعم فني ومراقبة مجاناً، تبدأ من لحظة التسليم الرسمي.</li>
+      </ul>
+    </article>
+    <article class="offer-card">
+      <h3>الصيانة والتطوير بعد الضمان</h3>
+      <p class="offer-retainer">2,000 جنيه شهرياً</p>
+      <p>يبدأ التحصيل من الشهر الثاني، بعد انتهاء الـ30 يوم المجانية.</p>
+      <ul>
+        <li>مراقبة استقرار الـWebhooks والسيرفر 24/7، وحل أي توقف.</li>
+        <li>صيانة وتحديث الـPrompts والـKnowledge Base لما العميل يغيّر أسعاره أو خدماته.</li>
+        <li>تعديل الـFlows ومسارات المحادثة، لحد 3 تعديلات شهرياً.</li>
+        <li>تقرير أداء شهري: عدد المحادثات، والـLeads اللي اتقفلت، ومعدل التحويل.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="offer-note"><b>تكلفة الاستخدام:</b> استهلاك WhatsApp Cloud API أو مزوّد الـLLM بيدفعه العميل مباشرة بكارته.</div>
+  <div class="offer-compare"><b>الفرق بين العرضين:</b> باقة الـ15,000 جنيه هي نظام واتساب فقط لبيزنس محلي محتاج خدمة عملاء وتأهيل ليدات. أما Growth OS بـ40,000 جنيه فهو المنظومة الكاملة للشركات الأكبر: محتوى، براندنج، وكلاء مبيعات، وتكامل CRM كامل.</div>
 </section>
 
 <section class="cta">
